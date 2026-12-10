@@ -165,7 +165,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--mist);color:var(--text);m
         <div class="field"><label>Country <span class="req">*</span></label><input type="text" id="f-assignment" placeholder="e.g. Thailand, Philippines, France…"></div>
         <div class="field"><label>Region <span class="req">*</span></label><input type="text" id="f-market" placeholder="e.g. APAC, EMEA, LATAM…"></div>
         <div class="field"><label>Assignment Name <span class="req">*</span></label><input type="text" id="f-assignment-name" placeholder="Give this project a clear name…"></div>
-        <div class="field"><label>Connect / Flow Number <span class="opt">(optional)</span></label><input type="text" id="f-connect" placeholder="e.g. FL-12345…"></div>
+        <div class="field"><label>Connect / Flow Number <span class="req">*</span></label><input type="text" id="f-connect" placeholder="e.g. FL-12345…"><span class="field-hint">Required. If you do not have a Connect / Flow number, enter 0.</span></div>
         <div class="field"><label>Assignment Owner</label>
           <div class="owner-wrap">
             <input type="text" id="f-owner" class="owner-input" placeholder="Start typing your name…" autocomplete="off" oninput="searchOwner('f-owner','owner-dropdown','f-owner-val')">
@@ -445,6 +445,7 @@ async function submitBrief(){
     {id:'f-assignment',label:'Country'},
     {id:'f-market',label:'Region'},
     {id:'f-assignment-name',label:'Assignment Name'},
+    {id:'f-connect',label:'Connect / Flow Number (enter 0 if you do not have one)'},
     {id:'projectDescription',label:'Project Description'},
   ];
   for(const f of required){

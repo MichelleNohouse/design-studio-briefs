@@ -168,7 +168,7 @@ hr.div{border:none;border-top:1px solid var(--mist);margin:16px 0}
           <label class="choice-btn" onclick="pickCheck(this,'project-type-group',event)"><input type="checkbox" name="project-type" value="Other"><span class="c-dot"></span>Other</label>
         </div>
       </div>
-      <div class="field"><label>Connect / Flow Number <span class="opt">(optional)</span></label><input type="text" id="f-connect" placeholder="e.g. FL-12345…"></div>
+      <div class="field"><label>Connect / Flow Number <span class="req">*</span></label><input type="text" id="f-connect" placeholder="e.g. FL-12345…"><span class="field-hint">Required. If you do not have a Connect / Flow number, enter 0.</span></div>
       <div class="field"><label>Assignment Owner</label><div class="owner-wrap">
           <input type="text" id="f-owner" class="owner-input" placeholder="Start typing your name…" autocomplete="off">
           <div class="owner-dropdown" id="owner-dropdown"></div>
@@ -359,6 +359,8 @@ async function uploadFilesToSharePoint(jobId, files) {
 }
 
 async function submitForm(){
+  const _cf=document.getElementById('f-connect');
+  if(!_cf||!_cf.value.trim()){alert('Please enter a Connect / Flow Number. If you do not have one, enter 0.');if(_cf)_cf.focus();return;}
   try{
     const now=new Date();
     const rid='SI-'+now.getFullYear().toString().slice(2)+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0')+'-'+Math.floor(Math.random()*9000+1000);
